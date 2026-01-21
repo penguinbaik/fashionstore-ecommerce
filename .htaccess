@@ -1,0 +1,8 @@
+# .htaccess di root folder
+RewriteEngine On
+
+# Block access to sensitive directories
+RewriteRule ^(config|functions|uploads/temp) - [F,L]
+
+# Pretty URLs (optional)
+RewriteRule ^produk/([0-9]+)/([a-zA-Z0-9-]+)$ produk-detail.php?id=$1&slug=$2 [L,QSA]
